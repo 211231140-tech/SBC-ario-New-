@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" href="images/logo-bean.png">
+<title>Brown &amp; Bean — Made for Your Moments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--dark:#381B0A;--cream:#FBDDBA;--gold:#F7B870;--coffee:#633112;--bg:#FFF6EA;--ink:#381B0A;--card:#FBDDBA;--muted:#633112;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2A1308;--ink:#FBDDBA;--card:#381B0A;--muted:#F7B870}}
+:root[data-theme="dark"]{--bg:#2A1308;--ink:#FBDDBA;--card:#381B0A;--muted:#F7B870}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:'Nunito',system-ui,sans-serif;line-height:1.65;font-size:17px}
+h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif;font-weight:700;line-height:1.15}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--dark);color:var(--cream)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Fraunces',serif;font-size:21px;font-weight:700}
+.logo svg{width:28px;height:28px}
+nav{display:flex;gap:22px;font-weight:600;font-size:15px}
+nav a{text-decoration:none;opacity:.9}nav a:hover{color:var(--gold)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--dark);z-index:30}
+.hero{background:var(--dark);color:var(--cream);padding:56px 0 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center;padding-bottom:56px}
+.hero h1{font-size:clamp(38px,6vw,64px);margin-bottom:18px}
+.hero h1 span{color:var(--gold);font-style:italic}
+.hero p{max-width:440px;opacity:.92;margin-bottom:28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 26px;border-radius:99px;font-weight:700;text-decoration:none;background:var(--cream);color:var(--dark)}
+.btn.o{background:transparent;color:var(--cream);border:2px solid var(--gold)}
+.hero img{width:100%;border-radius:28px;display:block;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.perks{background:var(--gold);color:var(--dark)}
+.perks .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding-top:26px;padding-bottom:26px}
+.perk{display:flex;align-items:center;gap:12px;font-weight:700}
+.perk i{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--dark);display:grid;place-items:center;font-style:normal}
+section{padding:72px 0}
+h2{font-size:clamp(30px,4.5vw,44px);margin-bottom:10px}
+.lead{color:var(--muted);margin-bottom:36px;max-width:520px}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.panel{background:var(--card);border-radius:24px;padding:30px}
+.panel h3{font-size:24px;margin-bottom:14px;color:var(--ink)}
+.panel ul{list-style:none;padding:0}
+.panel li{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px dashed rgba(99,49,18,.35);font-weight:600}
+.panel li:last-child{border:0}
+.panel li b{white-space:nowrap;color:var(--coffee)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .panel li b{color:var(--gold)}}
+.loc{background:var(--coffee);color:var(--cream)}
+.loc .lead{color:var(--cream);opacity:.9}
+.card{background:var(--dark);border-radius:24px;padding:32px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.card h3{font-size:26px;color:var(--gold);margin-bottom:6px}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin-top:10px}
+.card dt{font-weight:700;color:var(--gold)}
+footer{background:var(--dark);color:var(--cream);text-align:center;padding:40px 22px calc(40px + env(safe-area-inset-bottom,0px))}
+footer .serif{font-size:22px}
+footer p{opacity:.85;font-size:15px;margin-top:6px}
+footer .sbc{margin-top:18px;padding-top:18px;border-top:1px solid rgba(251,221,186,.25);color:var(--gold);font-weight:700}
+@media (max-width:800px){
+nav{gap:14px;font-size:14px}
+.hero .wrap{grid-template-columns:1fr}
+.perks .wrap{grid-template-columns:1fr}
+.menu{grid-template-columns:1fr}
+.card{grid-template-columns:1fr}
+section{padding:56px 0}}
+@media (max-width:420px){.logo span{display:none}}
+
+.mark{width:30px;height:30px}
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:48px}
+.sw div{border-radius:20px;padding:22px 18px;min-height:210px;display:flex;flex-direction:column;justify-content:flex-end;font-size:14px;line-height:1.5}
+.sw b{font-family:'Fraunces',serif;font-size:18px;line-height:1.2}
+.sw code{font-weight:700;margin:4px 0 8px}
+.lg{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;align-items:stretch}
+.lgbox{background:var(--dark);color:var(--cream);border-radius:24px;padding:36px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.lgbox img{width:110px}.lgbox .serif{font-size:32px}
+.lgbox small{color:var(--gold);letter-spacing:.08em}
+.lgtxt{background:var(--card);border-radius:24px;padding:30px}
+.lgtxt h3{font-size:22px;margin-bottom:8px}
+.lgtxt ul{padding-left:20px;margin:10px 0 14px}.lgtxt li{margin-bottom:4px}
+.close{margin-top:36px;font-size:18px;max-width:760px}
+.ct{background:var(--dark);color:var(--cream);text-align:center}
+.ct .lead{color:var(--cream);opacity:.9;margin-left:auto;margin-right:auto}
+.ct .btns{justify-content:center}
+.ct .btn{background:var(--gold)}.ct .btn.o{background:transparent;color:var(--cream)}
+.ct p.no{margin-top:22px;opacity:.85}
+@media (max-width:800px){.sw{grid-template-columns:1fr 1fr}.lg{grid-template-columns:1fr}}
+@media (max-width:400px){.sw{grid-template-columns:1fr}.sw div{min-height:0}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="#top" aria-label="Brown &amp; Bean"><img class="mark" src="images/logo-bean.png" alt=""><span>Brown &amp; Bean</span></a>
+<nav><a href="#menu">Menu</a><a href="#tentang">Tentang</a><a href="#lokasi">Lokasi</a><a href="#kontak">Kontak</a></nav>
+</div></header>
+<main id="top">
+<div class="hero"><div class="wrap">
+<div>
+<h1>Made for Your <span>Moments</span></h1>
+<p>Nikmati kopi, cokelat, dan croissant di tempat yang nyaman. Tempat singgah santai untuk kuliah, kerja, atau sekadar ngobrol.</p>
+<div class="btns"><a class="btn" href="#menu">Lihat menu</a><a class="btn o" href="#lokasi">Lokasi Kami</a></div>
+</div>
+<img src="images/hero.jpg" alt="Iced Americano, Hot Chocolate, dan croissant Brown &amp; Bean di meja kayu kafe">
+</div></div>
+<div class="perks"><div class="wrap">
+<div class="perk"><i>☕</i>Quality Ingredients</div>
+<div class="perk"><i>🛋</i>Cozy Ambience</div>
+<div class="perk"><i>♡</i>Affordable Price</div>
+</div></div>
+
+<section id="menu"><div class="wrap">
+<h2>Menu</h2>
+<p class="lead">Pilihan kopi, cokelat, dan bakery favorit. Harga dalam rupiah.</p>
+<div class="menu">
+<div class="panel"><h3>Minuman</h3><ul>
+<li>Americano <b>27.000</b></li>
+<li>Cappuccino Ala Brown &amp; Bean <b>35.000</b></li>
+<li>Coklat Hazelnut <b>30.000</b></li>
+<li>Cold Brew <b>26.000</b></li></ul></div>
+<div class="panel"><h3>Bakery</h3><ul>
+<li>Croissant Plain <b>20.000</b></li>
+<li>Croissant Chocolate <b>23.000</b></li>
+<li>Choco Muffin &amp; Cheese Muffin <b>17.000</b></li>
+<li>Cheese Roll &amp; Choco Roll <b>18.000</b></li>
+<li>Tiramisu Slice <b>30.000</b></li></ul></div>
+</div></div></section>
+
+<section id="tentang"><div class="wrap">
+<h2>Tentang Kami</h2>
+<p class="lead">Identitas visual Brown &amp; Bean: kafe yang hangat, nyaman, dan bersahabat.</p>
+<h3 style="margin-bottom:16px">Color Palette (Warna Brand)</h3>
+<div class="sw">
+<div style="background:#381B0A;color:#FBDDBA"><b>Dark Chocolate Brown</b><code>#381B0A</code>Kesan hangat, elegan, nyaman, serta merepresentasikan karakter kopi dan cokelat sebagai produk utama.</div>
+<div style="background:#FBDDBA;color:#381B0A"><b>Warm Cream</b><code>#FBDDBA</code>Kesan ramah, lembut, bersih, dan menenangkan. Menyeimbangkan cokelat tua.</div>
+<div style="background:#F7B870;color:#381B0A"><b>Caramel Gold</b><code>#F7B870</code>Kesan hangat, manis, bersahabat, dan menggugah selera. Dipakai sebagai aksen penarik perhatian.</div>
+<div style="background:#633112;color:#FBDDBA"><b>Coffee Brown</b><code>#633112</code>Merepresentasikan aroma dan karakter kopi, memperkuat kesan natural, klasik, dan autentik.</div>
+</div>
+<h3 style="margin-bottom:16px">Logo Brown &amp; Bean</h3>
+<div class="lg">
+<div class="lgbox"><img src="images/logo-bean.png" alt="Simbol biji kopi Brown &amp; Bean"><span class="serif">Brown &amp; Bean</span><small>Coffee Bean Symbol &amp; Serif Typography</small></div>
+<div class="lgtxt"><h3>Coffee Bean Symbol &amp; Serif Typography</h3>
+<p>Logo menggunakan simbol biji kopi berwarna krem yang dipadukan dengan tulisan Brown &amp; Bean berjenis huruf serif.</p>
+<ul>
+<li><b>Simbol biji kopi:</b> identitas utama brand di bidang kafe dan minuman.</li>
+<li><b>Warna krem:</b> kesan hangat, sederhana, dan elegan.</li>
+<li><b>Tipografi serif:</b> karakter klasik, profesional, dan mudah dikenali.</li>
+<li><b>Nama Brown &amp; Bean:</b> menggabungkan identitas warna cokelat dengan unsur biji kopi sebagai representasi produk utama.</li>
+</ul></div>
+</div>
+<p class="close">Warna cokelat tua, krem, dan cokelat keemasan serta logo berbentuk biji kopi membangun identitas visual Brown &amp; Bean sebagai kafe yang mengutamakan suasana hangat, nyaman, dan bersahabat. Seluruh elemen ini mencerminkan karakter merek yang <b>Warm, Welcoming, Relaxed,</b> dan <b>Simple</b>.</p>
+</div></section>
+<section class="loc" id="lokasi"><div class="wrap">
+<h2>Lokasi Kami</h2>
+<p class="lead">Mampir kapan saja, kami siap menyambutmu.</p>
+<div class="card">
+<div>
+<h3>Brown &amp; Bean Taman Villa Meruya</h3>
+<dl><dt>Buka</dt><dd>Selasa – Minggu</dd><dt>Jam</dt><dd>10.00 – 22.00</dd></dl>
+</div>
+<a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Brown+%26+Bean+Taman+Villa+Meruya" target="_blank" rel="noopener">Buka di Google Maps</a>
+</div></div></section>
+<section class="ct" id="kontak"><div class="wrap">
+<h2>Hubungi Kami</h2>
+<p class="lead">Hubungi kami untuk pesan atau tanya varian. Chat kami via WA atau Instagram kami.</p>
+<div class="btns">
+<a class="btn" href="https://wa.me/6285718598258" target="_blank" rel="noopener">Chat WhatsApp</a>
+<a class="btn o" href="https://www.instagram.com/arioseto.w/" target="_blank" rel="noopener">Instagram @arioseto.w</a>
+</div>
+<p class="no">WA: 0857 1859 8258</p>
+</div></section>
+</main>
+<footer>
+<div class="serif">Brown &amp; Bean</div>
+<p>Made for Your Moments</p>
+<p class="sbc">Tugas Kuliah SBC</p>
+</footer>
+</body>
+</html>
